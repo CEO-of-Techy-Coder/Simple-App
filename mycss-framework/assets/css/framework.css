@@ -1,0 +1,88 @@
+/* MyCSS Utility Framework */
+:root {
+  --ms-blue: #0078D4;
+  --ms-orange: #F25022;
+  --ms-green: #7FBA00;
+  --ms-cyan: #00A4EF;
+  --ms-yellow: #FFB900;
+  --bg: #0b1220;
+  --text: #e8eefb;
+  --glass: rgba(255,255,255,0.06);
+  --glass-border: rgba(255,255,255,0.18);
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+  color: var(--text);
+  background: linear-gradient(135deg, #0b1220 0%, #0e1a33 40%, #0b1220 100%);
+}
+
+/* Layout */
+.container { width: min(1200px, 92%); margin: 0 auto; }
+.flex { display: flex; }
+.column { flex-direction: column; }
+.center { align-items: center; }
+.between { justify-content: space-between; }
+.gap-8 { gap: 8px; }
+.gap-12 { gap: 12px; }
+.gap-16 { gap: 16px; }
+.py-24 { padding-block: 24px; }
+.py-32 { padding-block: 32px; }
+.p-16 { padding: 16px; }
+.p-24 { padding: 24px; }
+.p-32 { padding: 32px; }
+.mt-24 { margin-top: 24px; }
+.round { border-radius: 12px; }
+
+/* Typography */
+.h1 { font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 700; }
+.h2 { font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 600; }
+.muted { color: #a8b3cf; }
+
+/* Buttons */
+.btn, .btn-outline {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 10px 16px; border-radius: 10px; text-decoration: none; color: white;
+  transition: transform .15s ease, box-shadow .3s ease, background .3s ease, border-color .3s ease;
+  border: 1px solid transparent; position: relative; overflow: hidden;
+}
+.btn { background: var(--ms-blue); box-shadow: 0 6px 24px rgba(0,120,212,.35); }
+.btn:hover { transform: translateY(-1px); box-shadow: 0 10px 30px rgba(0,120,212,.45); }
+.btn-outline { color: var(--text); background: transparent; border-color: var(--glass-border); }
+.btn-outline:hover { background: rgba(255,255,255,0.06); }
+
+/* Glass + Nav */
+.glass { background: var(--glass); backdrop-filter: blur(12px); border: 1px solid var(--glass-border); }
+.ms-nav { position: sticky; top: 0; z-index: 50; }
+.ms-footer { margin-top: 48px; }
+.logo { width: 28px; height: 28px; object-fit: contain; filter: drop-shadow(0 4px 10px rgba(0,0,0,.2)); }
+.brand { font-weight: 700; letter-spacing: .2px; }
+
+/* Cards */
+.card { padding: 20px; border-radius: 16px; background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03)); border: 1px solid var(--glass-border); }
+.card:hover { border-color: rgba(255,255,255,.28); }
+
+/* Utilities */
+.text-center { text-align: center; }
+.grid { display: grid; }
+.grid-3 { grid-template-columns: repeat(3, minmax(0,1fr)); gap: 16px; }
+@media (max-width: 900px) { .grid-3 { grid-template-columns: 1fr; } }
+
+/* Animations */
+.fade-in { animation: fadeIn .6s ease both; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* Color utilities */
+.bg-blue { background: var(--ms-blue); }
+.bg-orange { background: var(--ms-orange); }
+.bg-green { background: var(--ms-green); }
+.bg-cyan { background: var(--ms-cyan); }
+.bg-yellow { background: var(--ms-yellow); }
+.text-blue { color: var(--ms-blue); }
+
+/* Playground helpers */
+.preview { min-height: 160px; border-radius: 12px; border: 1px dashed var(--glass-border); }
+code, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
