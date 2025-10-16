@@ -1,0 +1,3 @@
+/* MyCSS Utility Framework */
+:root{--ms-blue:#0078D4;--accent1:#F25022;--accent2:#7FBA00;--accent3:#00A4EF;--accent4:#FFB900;--bg:#0b1220;--surface:rgba(255,255,255,.08);--text:#e6eef8;--muted:#a6b2c6;--ring:rgba(0,120,212,.35)}
+*{box-sizing:border-box}html,body{height:100
